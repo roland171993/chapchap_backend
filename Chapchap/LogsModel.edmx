@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="LogsModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="back_end_log">
+          <Key>
+            <PropertyRef Name="id_back_end_log" />
+          </Key>
+          <Property Name="id_back_end_log" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="date_created" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="value" Type="varchar" MaxLength="7000" />
+        </EntityType>
+        <EntityType Name="bad_sms">
+          <Key>
+            <PropertyRef Name="id_bad_sms" />
+          </Key>
+          <Property Name="id_bad_sms" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="date_created" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="content" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="log_table">
+          <Key>
+            <PropertyRef Name="id_log_table" />
+          </Key>
+          <Property Name="id_log_table" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="date_created" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="is_deleted" Type="bit" />
+          <Property Name="date_deleted" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="Id_type_log" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="value" Type="varchar" MaxLength="7000" />
+        </EntityType>
+        <EntityType Name="mobile_log">
+          <Key>
+            <PropertyRef Name="id_mobile_log" />
+          </Key>
+          <Property Name="id_mobile_log" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="date_created" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="id_job_phone" Type="int" />
+          <Property Name="value" Type="varchar" MaxLength="7000" />
+        </EntityType>
+        <EntityType Name="sms_received">
+          <Key>
+            <PropertyRef Name="id_sms_received" />
+          </Key>
+          <Property Name="id_sms_received" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="content" Type="varchar" MaxLength="300" />
+          <Property Name="sender_phone" Type="varchar" MaxLength="30" />
+          <Property Name="date_created" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="operator" Type="varchar" MaxLength="25" />
+          <Property Name="id_job_phone" Type="int" />
+          <Property Name="job_phone_unique_id" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="type_log">
+          <Key>
+            <PropertyRef Name="id_type_log" />
+          </Key>
+          <Property Name="id_type_log" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="libelle" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <Association Name="FK__log_table__Id_ty__1CF15040">
+          <End Role="type_log" Type="Self.type_log" Multiplicity="0..1" />
+          <End Role="log_table" Type="Self.log_table" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_log">
+              <PropertyRef Name="id_type_log" />
+            </Principal>
+            <Dependent Role="log_table">
+              <PropertyRef Name="Id_type_log" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="usp_GetErrorInfo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="LogsModelStoreContainer">
+          <EntitySet Name="back_end_log" EntityType="Self.back_end_log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="bad_sms" EntityType="Self.bad_sms" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="log_table" EntityType="Self.log_table" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="mobile_log" EntityType="Self.mobile_log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sms_received" EntityType="Self.sms_received" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="type_log" EntityType="Self.type_log" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__log_table__Id_ty__1CF15040" Association="Self.FK__log_table__Id_ty__1CF15040">
+            <End Role="type_log" EntitySet="type_log" />
+            <End Role="log_table" EntitySet="log_table" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LogsModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="back_end_log">
+          <Key>
+            <PropertyRef Name="id_back_end_log" />
+          </Key>
+          <Property Name="id_back_end_log" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="date_created" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="value" Type="String" MaxLength="7000" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="bad_sms">
+          <Key>
+            <PropertyRef Name="id_bad_sms" />
+          </Key>
+          <Property Name="id_bad_sms" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="date_created" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="content" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="log_table">
+          <Key>
+            <PropertyRef Name="id_log_table" />
+          </Key>
+          <Property Name="id_log_table" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="date_created" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="is_deleted" Type="Boolean" />
+          <Property Name="date_deleted" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="Id_type_log" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="value" Type="String" MaxLength="7000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="type_log" Relationship="Self.FK__log_table__Id_ty__1CF15040" FromRole="log_table" ToRole="type_log" />
+        </EntityType>
+        <EntityType Name="mobile_log">
+          <Key>
+            <PropertyRef Name="id_mobile_log" />
+          </Key>
+          <Property Name="id_mobile_log" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="date_created" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="id_job_phone" Type="Int32" />
+          <Property Name="value" Type="String" MaxLength="7000" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="sms_received">
+          <Key>
+            <PropertyRef Name="id_sms_received" />
+          </Key>
+          <Property Name="id_sms_received" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="content" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="sender_phone" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="date_created" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="operator" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="id_job_phone" Type="Int32" />
+          <Property Name="job_phone_unique_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="type_log">
+          <Key>
+            <PropertyRef Name="id_type_log" />
+          </Key>
+          <Property Name="id_type_log" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="libelle" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="log_table" Relationship="Self.FK__log_table__Id_ty__1CF15040" FromRole="type_log" ToRole="log_table" />
+        </EntityType>
+        <Association Name="FK__log_table__Id_ty__1CF15040">
+          <End Role="type_log" Type="Self.type_log" Multiplicity="0..1" />
+          <End Role="log_table" Type="Self.log_table" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_log">
+              <PropertyRef Name="id_type_log" />
+            </Principal>
+            <Dependent Role="log_table">
+              <PropertyRef Name="Id_type_log" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LogsEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="back_end_log" EntityType="Self.back_end_log" />
+          <EntitySet Name="bad_sms" EntityType="Self.bad_sms" />
+          <EntitySet Name="log_table" EntityType="Self.log_table" />
+          <EntitySet Name="mobile_log" EntityType="Self.mobile_log" />
+          <EntitySet Name="sms_received" EntityType="Self.sms_received" />
+          <EntitySet Name="type_log" EntityType="Self.type_log" />
+          <AssociationSet Name="FK__log_table__Id_ty__1CF15040" Association="Self.FK__log_table__Id_ty__1CF15040">
+            <End Role="type_log" EntitySet="type_log" />
+            <End Role="log_table" EntitySet="log_table" />
+          </AssociationSet>
+          <FunctionImport Name="usp_GetErrorInfo" ReturnType="Collection(LogsModel.usp_GetErrorInfo_Result)" />
+        </EntityContainer>
+        <ComplexType Name="usp_GetErrorInfo_Result">
+          <Property Type="Int32" Name="ErrorNumber" Nullable="true" />
+          <Property Type="Int32" Name="ErrorSeverity" Nullable="true" />
+          <Property Type="Int32" Name="ErrorState" Nullable="true" />
+          <Property Type="String" Name="ErrorProcedure" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="ErrorLine" Nullable="true" />
+          <Property Type="String" Name="ErrorMessage" Nullable="true" MaxLength="4000" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LogsModelStoreContainer" CdmEntityContainer="LogsEntities">
+          <EntitySetMapping Name="back_end_log">
+            <EntityTypeMapping TypeName="LogsModel.back_end_log">
+              <MappingFragment StoreEntitySet="back_end_log">
+                <ScalarProperty Name="id_back_end_log" ColumnName="id_back_end_log" />
+                <ScalarProperty Name="date_created" ColumnName="date_created" />
+                <ScalarProperty Name="value" ColumnName="value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="bad_sms">
+            <EntityTypeMapping TypeName="LogsModel.bad_sms">
+              <MappingFragment StoreEntitySet="bad_sms">
+                <ScalarProperty Name="id_bad_sms" ColumnName="id_bad_sms" />
+                <ScalarProperty Name="date_created" ColumnName="date_created" />
+                <ScalarProperty Name="content" ColumnName="content" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="log_table">
+            <EntityTypeMapping TypeName="LogsModel.log_table">
+              <MappingFragment StoreEntitySet="log_table">
+                <ScalarProperty Name="id_log_table" ColumnName="id_log_table" />
+                <ScalarProperty Name="date_created" ColumnName="date_created" />
+                <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+                <ScalarProperty Name="date_deleted" ColumnName="date_deleted" />
+                <ScalarProperty Name="Id_type_log" ColumnName="Id_type_log" />
+                <ScalarProperty Name="value" ColumnName="value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="mobile_log">
+            <EntityTypeMapping TypeName="LogsModel.mobile_log">
+              <MappingFragment StoreEntitySet="mobile_log">
+                <ScalarProperty Name="id_mobile_log" ColumnName="id_mobile_log" />
+                <ScalarProperty Name="date_created" ColumnName="date_created" />
+                <ScalarProperty Name="id_job_phone" ColumnName="id_job_phone" />
+                <ScalarProperty Name="value" ColumnName="value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sms_received">
+            <EntityTypeMapping TypeName="LogsModel.sms_received">
+              <MappingFragment StoreEntitySet="sms_received">
+                <ScalarProperty Name="id_sms_received" ColumnName="id_sms_received" />
+                <ScalarProperty Name="content" ColumnName="content" />
+                <ScalarProperty Name="sender_phone" ColumnName="sender_phone" />
+                <ScalarProperty Name="date_created" ColumnName="date_created" />
+                <ScalarProperty Name="operator" ColumnName="operator" />
+                <ScalarProperty Name="id_job_phone" ColumnName="id_job_phone" />
+                <ScalarProperty Name="job_phone_unique_id" ColumnName="job_phone_unique_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="type_log">
+            <EntityTypeMapping TypeName="LogsModel.type_log">
+              <MappingFragment StoreEntitySet="type_log">
+                <ScalarProperty Name="id_type_log" ColumnName="id_type_log" />
+                <ScalarProperty Name="libelle" ColumnName="libelle" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="usp_GetErrorInfo" FunctionName="LogsModel.Store.usp_GetErrorInfo">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="LogsModel.usp_GetErrorInfo_Result">
+                <ScalarProperty Name="ErrorNumber" ColumnName="ErrorNumber" />
+                <ScalarProperty Name="ErrorSeverity" ColumnName="ErrorSeverity" />
+                <ScalarProperty Name="ErrorState" ColumnName="ErrorState" />
+                <ScalarProperty Name="ErrorProcedure" ColumnName="ErrorProcedure" />
+                <ScalarProperty Name="ErrorLine" ColumnName="ErrorLine" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

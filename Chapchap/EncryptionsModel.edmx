@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="EncryptionsModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="coding">
+          <Key>
+            <PropertyRef Name="id_coding" />
+          </Key>
+          <Property Name="id_coding" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="value" Type="varchar" MaxLength="30" />
+          <Property Name="encrypt_id" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="forbidden">
+          <Key>
+            <PropertyRef Name="id_forbidden" />
+          </Key>
+          <Property Name="id_forbidden" Type="numeric" Precision="19" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="date_added" Type="numeric" Precision="19" Scale="0" />
+          <Property Name="value" Type="varchar" MaxLength="30" />
+          <Property Name="full_message" Type="varchar" MaxLength="700" />
+        </EntityType>
+        <EntityContainer Name="EncryptionsModelStoreContainer">
+          <EntitySet Name="coding" EntityType="Self.coding" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="forbidden" EntityType="Self.forbidden" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="EncryptionsModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="coding">
+          <Key>
+            <PropertyRef Name="id_coding" />
+          </Key>
+          <Property Name="id_coding" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="value" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="encrypt_id" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="forbidden">
+          <Key>
+            <PropertyRef Name="id_forbidden" />
+          </Key>
+          <Property Name="id_forbidden" Type="Decimal" Precision="19" Scale="0" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="date_added" Type="Decimal" Precision="19" Scale="0" />
+          <Property Name="value" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="full_message" Type="String" MaxLength="700" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="EncryptionEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="codings" EntityType="Self.coding" />
+          <EntitySet Name="forbiddens" EntityType="Self.forbidden" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="EncryptionsModelStoreContainer" CdmEntityContainer="EncryptionEntities">
+          <EntitySetMapping Name="codings">
+            <EntityTypeMapping TypeName="EncryptionsModel.coding">
+              <MappingFragment StoreEntitySet="coding">
+                <ScalarProperty Name="id_coding" ColumnName="id_coding" />
+                <ScalarProperty Name="value" ColumnName="value" />
+                <ScalarProperty Name="encrypt_id" ColumnName="encrypt_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="forbiddens">
+            <EntityTypeMapping TypeName="EncryptionsModel.forbidden">
+              <MappingFragment StoreEntitySet="forbidden">
+                <ScalarProperty Name="id_forbidden" ColumnName="id_forbidden" />
+                <ScalarProperty Name="date_added" ColumnName="date_added" />
+                <ScalarProperty Name="value" ColumnName="value" />
+                <ScalarProperty Name="full_message" ColumnName="full_message" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
